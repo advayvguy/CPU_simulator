@@ -36,6 +36,5 @@ def show(clock):
     if clock.current_state == 1:
         print(q0.get() + 2*q1.get() + 4*q2.get())
 
-
 if __name__ == "__main__":
     clk.run(show)
