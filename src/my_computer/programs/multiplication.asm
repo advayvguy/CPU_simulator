@@ -1,0 +1,14 @@
+-multiplication 3*5
+
+#0 SET A 3
+#1 SET B 5
+#2 SET C 1
+#3 SUB B C
+#4 JZ 9
+#5 SET C 3
+#6 ADD A C
+#7 SET C 1
+#8 JUMP 3
+#9 SET C 255
+#10 STORE [C] A
+#11 HALT

@@ -59,3 +59,29 @@ def assemble(path):
         "C" : [1,0],
         "D" : [1,1]
     }
+
+    instruction_list = []
+
+    for cmd in commands:
+        if(len(cmd) == 1):
+            instruction_list.append(opcodes[cmd[0]] + [0]*12)
+        elif(len(cmd) == 2):
+            if(cmd[1].isdigit()):
+                instruction_list.append(opcodes[cmd[0]] + [0]*4 + num_to_list(int(cmd[1])))
+            else:
+                instruction_list.append(opcodes[cmd[0]] + registers[cmd[1]] + [0]*10)
+        elif(len(cmd) == 3):
+            if(cmd[2].isdigit()):
+                instruction_list.append(opcodes[cmd[0]] + registers[cmd[1]] + [0]*2 + num_to_list(int(cmd[2])))
+            else:
+                if(cmd[1][0] == '['):
+                    instruction_list.append(opcodes[cmd[0]] +  registers[cmd[2]] + registers[cmd[1][1:2]] + [0]*8)
+                else:
+                    instruction_list.append(
+                        opcodes[cmd[0]]
+                        + registers[cmd[1]]
+                        + (registers[cmd[2]] if len(cmd[2]) == 1 else registers[cmd[2][1:2]])
+                        + [0]*8
+                    )
+
+    return tuple(tuple(instruction) for instruction in instruction_list)

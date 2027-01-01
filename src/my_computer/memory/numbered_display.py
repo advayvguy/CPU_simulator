@@ -1,22 +1,26 @@
 class NumberedDisplay:
-    def __init__(self, clk, number, signed=False):
+    def __init__(self, clk, load, address, data, signed=False):
         self.clk = clk
-        self.number = number
+        self.load = load
+        self.address = address
+        self.data = data
         self.signed = signed
-        self.last = 0
         clk.connect(self)
 
+    def to_number(self, wires):
+        value = 0
+        for wire in wires:
+            value = value * 2 + wire.get()
+        return value
+
     def update(self):
-        if self.clk.get() == 1:
+        if self.clk.get() == 1 or self.load.get() == 0:
             return
 
-        value = 0
-        for wire in self.number:
-            value = value * 2 + wire.get()
+        if self.to_number(self.address) != 255:
+            return
 
+        value = self.to_number(self.data)
         if self.signed and value > 127:
             value = value - 256
-
-        if value != self.last:
-            print(value)
-            self.last = value
+        print(value)

@@ -39,7 +39,7 @@ class Computer:
                        self.ram_load)
         event_queue.settle()
 
-        self.display = NumberedDisplay(self.clk, self.ram.ram64s[3].ram8s[7].outputs[7])
+        self.display = NumberedDisplay(self.clk, self.ram_load, self.ram_address, self.ram_data)
 
     def stop_at_halt(self, clock):
         if self.cpu.pc_inc.get() == 0 and self.clk.get() == 0:
