@@ -24,4 +24,3 @@ class RegisterFile:
         self.mux2 = Mux4Way8(self.wires12, second, second_out)
 
         #write happens sequentially whereas read can happen in parallel
-        

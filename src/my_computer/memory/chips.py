@@ -9,6 +9,15 @@ class Mux(Gate):
     def __init__(self, a, b, select, out):
         super().__init__(mux, [a, b, select], out)
 
+class Mux4:
+    def __init__(self, options, address, out):
+        first = Wire()
+        second = Wire()
+
+        Mux(options[0], options[1], address[1], first)
+        Mux(options[2], options[3], address[1], second)
+        Mux(first, second, address[0], out)
+
 class Mux8:
     def __init__(self, a, b, select, out):
         for i in range(8):
