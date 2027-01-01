@@ -5,6 +5,7 @@ from my_computer.memory.ram256 import Ram256
 from my_computer.memory.gates import Not
 from my_computer.cpu.cpu import Cpu
 from my_computer.memory.event_queue import event_queue
+from my_computer.memory.numbered_display import NumberedDisplay
 
 class Computer:
     def __init__(self, program, frequency=20):
@@ -38,10 +39,11 @@ class Computer:
                        self.ram_load)
         event_queue.settle()
 
+        self.display = NumberedDisplay(self.clk, self.ram.ram64s[3].ram8s[7].outputs[7])
+
     def stop_at_halt(self, clock):
-        if self.cpu.pc_inc.get() == 0:
+        if self.cpu.pc_inc.get() == 0 and self.clk.get() == 0:
             clock.stop()
 
     def run(self):
         self.clock.run(self.stop_at_halt)
-        

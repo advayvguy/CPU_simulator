@@ -7,6 +7,7 @@ class Ram8:
     def __init__(self, load, data, address, clk, out, clr_bar=None):
         d = tuple(Wire() for i in range(8))
         m = tuple(tuple(Wire() for j in range(8)) for i in range(8))
+        self.outputs = m
 
         #dmux - i, address, outputs
         #mux - self, options, address, out

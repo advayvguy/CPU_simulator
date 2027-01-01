@@ -183,19 +183,34 @@ def test_it_stops_at_halt_and_stays_there():
 
 
 def test_each_instruction_takes_one_cycle():
-    # 5 instructions: HALT appears on the 5th rising edge, which is tick 9.
-    assert run(build(*ADD_5_AND_7)) == 9
+    # 5 instructions are 5 full cycles, and a cycle is 2 ticks.
+    assert run(build(*ADD_5_AND_7)) == 10
+
+
+def test_it_finishes_the_cycle_before_stopping():
+    # The display prints when clk falls, so the last fall must not be lost.
+    computer = build(*ADD_5_AND_7)
+    run(computer)
+    assert computer.clk.get() == 0
+
+
+def test_stop_at_halt_waits_while_clk_is_1():
+    computer = build((HALT,))
+    computer.clock.tick()
+    computer.clock.working = True
+    computer.stop_at_halt(computer.clock)
+    assert computer.clock.working
 
 
 def test_halt_as_the_first_instruction():
     computer = build((HALT,))
-    assert run(computer) == 1
+    assert run(computer) == 2
     assert pc(computer) == 0
 
 
 def test_an_empty_program_halts_at_once():
     computer = build()
-    assert run(computer) == 1
+    assert run(computer) == 2
     assert pc(computer) == 0
 
 
