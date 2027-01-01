@@ -1,5 +1,7 @@
 from my_computer.computer import Computer
 
+#counts from 10 to 1
+
 program = (
     (0,0,0,1, 0,0, 0,0, 0,0,0,0,1,0,1,0),   # 0  SET A, 10
     (0,0,0,1, 0,1, 0,0, 0,0,0,0,0,0,0,1),   # 1  SET B, 1
